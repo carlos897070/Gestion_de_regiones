@@ -1,0 +1,67 @@
+[
+  {
+    "nombre": "Alberta",
+    "latitud": 53.93,
+    "longitud": -116.58
+  },
+  {
+    "nombre": "Columbia Británica",
+    "latitud": 53.73,
+    "longitud": -127.65
+  },
+  {
+    "nombre": "Isla del Príncipe Eduardo",
+    "latitud": 46.35,
+    "longitud": -63.22
+  },
+  {
+    "nombre": "Manitoba",
+    "latitud": 53.76,
+    "longitud": -98.81
+  },
+  {
+    "nombre": "Nuevo Brunswick",
+    "latitud": 46.50,
+    "longitud": -66.16
+  },
+  {
+    "nombre": "Nueva Escocia",
+    "latitud": 45.20,
+    "longitud": -63.00
+  },
+  {
+    "nombre": "Ontario",
+    "latitud": 50.00,
+    "longitud": -85.00
+  },
+  {
+    "nombre": "Quebec",
+    "latitud": 52.00,
+    "longitud": -71.50
+  },
+  {
+    "nombre": "Saskatchewan",
+    "latitud": 52.94,
+    "longitud": -106.45
+  },
+  {
+    "nombre": "Terranova y Labrador",
+    "latitud": 53.50,
+    "longitud": -60.00
+  },
+  {
+    "nombre": "Territorios del Noroeste",
+    "latitud": 64.27,
+    "longitud": -119.00
+  },
+  {
+    "nombre": "Nunavut",
+    "latitud": 70.00,
+    "longitud": -90.00
+  },
+  {
+    "nombre": "Yukón",
+    "latitud": 63.50,
+    "longitud": -135.00
+  }
+]

@@ -49,6 +49,22 @@ public class PanelSuperior {
 		selectorDePais.setBackground(colorComboBox);
 		getSelectorDePais().addItem("Seleccione un país");
 		getSelectorDePais().addItem("Argentina");
+		getSelectorDePais().addItem("Australia");
+		getSelectorDePais().addItem("Bolivia");
+		getSelectorDePais().addItem("Canadá");
+		getSelectorDePais().addItem("Francia");
+		getSelectorDePais().addItem("Honduras");
+		getSelectorDePais().addItem("Inglaterra");
+		getSelectorDePais().addItem("Italia");
+		getSelectorDePais().addItem("Madagascar");
+		getSelectorDePais().addItem("Marruecos");
+		getSelectorDePais().addItem("Nueva Zelanda");
+		getSelectorDePais().addItem("Noruega");
+		getSelectorDePais().addItem("Portugal");
+		getSelectorDePais().addItem("Sudáfrica");
+		getSelectorDePais().addItem("Suecia");
+		getSelectorDePais().addItem("Uruguay");
+		
 	}
 	private void configurarBotonSeleccionar()
 	{

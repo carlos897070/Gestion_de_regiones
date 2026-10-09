@@ -1,0 +1,102 @@
+[
+  {
+    "nombre": "Aveiro",
+    "latitud": 40.64,
+    "longitud": -8.65
+  },
+  {
+    "nombre": "Beja",
+    "latitud": 38.02,
+    "longitud": -7.86
+  },
+  {
+    "nombre": "Braga",
+    "latitud": 41.55,
+    "longitud": -8.43
+  },
+  {
+    "nombre": "Braganza",
+    "latitud": 41.81,
+    "longitud": -6.76
+  },
+  {
+    "nombre": "Castelo Branco",
+    "latitud": 39.82,
+    "longitud": -7.49
+  },
+  {
+    "nombre": "Coímbra",
+    "latitud": 40.21,
+    "longitud": -8.43
+  },
+  {
+    "nombre": "Évora",
+    "latitud": 38.57,
+    "longitud": -7.91
+  },
+  {
+    "nombre": "Faro",
+    "latitud": 37.02,
+    "longitud": -7.93
+  },
+  {
+    "nombre": "Guarda",
+    "latitud": 40.54,
+    "longitud": -7.27
+  },
+  {
+    "nombre": "Leiria",
+    "latitud": 39.74,
+    "longitud": -8.81
+  },
+  {
+    "nombre": "Lisboa",
+    "latitud": 38.72,
+    "longitud": -9.14
+  },
+  {
+    "nombre": "Portalegre",
+    "latitud": 39.29,
+    "longitud": -7.43
+  },
+  {
+    "nombre": "Oporto",
+    "latitud": 41.15,
+    "longitud": -8.61
+  },
+  {
+    "nombre": "Santarém",
+    "latitud": 39.24,
+    "longitud": -8.69
+  },
+  {
+    "nombre": "Setúbal",
+    "latitud": 38.52,
+    "longitud": -8.89
+  },
+  {
+    "nombre": "Viana do Castelo",
+    "latitud": 41.69,
+    "longitud": -8.83
+  },
+  {
+    "nombre": "Vila Real",
+    "latitud": 41.30,
+    "longitud": -7.74
+  },
+  {
+    "nombre": "Viseu",
+    "latitud": 40.66,
+    "longitud": -7.91
+  },
+  {
+    "nombre": "Azores",
+    "latitud": 37.74,
+    "longitud": -25.67
+  },
+  {
+    "nombre": "Madeira",
+    "latitud": 32.65,
+    "longitud": -16.91
+  }
+]

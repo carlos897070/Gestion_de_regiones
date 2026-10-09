@@ -1,0 +1,107 @@
+[
+  {
+    "nombre": "Estocolmo",
+    "latitud": 59.33,
+    "longitud": 18.07
+  },
+  {
+    "nombre": "Upsala",
+    "latitud": 59.86,
+    "longitud": 17.64
+  },
+  {
+    "nombre": "Södermanland",
+    "latitud": 58.75,
+    "longitud": 16.99
+  },
+  {
+    "nombre": "Östergötland",
+    "latitud": 58.41,
+    "longitud": 15.62
+  },
+  {
+    "nombre": "Jönköping",
+    "latitud": 57.78,
+    "longitud": 14.16
+  },
+  {
+    "nombre": "Kronoberg",
+    "latitud": 56.88,
+    "longitud": 14.81
+  },
+  {
+    "nombre": "Kalmar",
+    "latitud": 56.66,
+    "longitud": 16.36
+  },
+  {
+    "nombre": "Gotland",
+    "latitud": 57.63,
+    "longitud": 18.29
+  },
+  {
+    "nombre": "Blekinge",
+    "latitud": 56.16,
+    "longitud": 15.59
+  },
+  {
+    "nombre": "Skåne",
+    "latitud": 55.60,
+    "longitud": 13.00
+  },
+  {
+    "nombre": "Halland",
+    "latitud": 56.67,
+    "longitud": 12.86
+  },
+  {
+    "nombre": "Västra Götaland",
+    "latitud": 57.71,
+    "longitud": 11.97
+  },
+  {
+    "nombre": "Värmland",
+    "latitud": 59.38,
+    "longitud": 13.50
+  },
+  {
+    "nombre": "Örebro",
+    "latitud": 59.27,
+    "longitud": 15.21
+  },
+  {
+    "nombre": "Västmanland",
+    "latitud": 59.61,
+    "longitud": 16.55
+  },
+  {
+    "nombre": "Dalarna",
+    "latitud": 60.61,
+    "longitud": 15.63
+  },
+  {
+    "nombre": "Gävleborg",
+    "latitud": 60.67,
+    "longitud": 17.14
+  },
+  {
+    "nombre": "Västernorrland",
+    "latitud": 62.39,
+    "longitud": 17.31
+  },
+  {
+    "nombre": "Jämtland",
+    "latitud": 63.18,
+    "longitud": 14.64
+  },
+  {
+    "nombre": "Västerbotten",
+    "latitud": 63.83,
+    "longitud": 20.26
+  },
+  {
+    "nombre": "Norrbotten",
+    "latitud": 65.58,
+    "longitud": 22.15
+  }
+]

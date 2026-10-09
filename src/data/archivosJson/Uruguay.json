@@ -1,0 +1,97 @@
+[
+  {
+    "nombre": "Artigas",
+    "latitud": -30.40,
+    "longitud": -56.47
+  },
+  {
+    "nombre": "Canelones",
+    "latitud": -34.52,
+    "longitud": -56.28
+  },
+  {
+    "nombre": "Cerro Largo",
+    "latitud": -32.37,
+    "longitud": -54.17
+  },
+  {
+    "nombre": "Colonia",
+    "latitud": -34.46,
+    "longitud": -57.84
+  },
+  {
+    "nombre": "Durazno",
+    "latitud": -33.38,
+    "longitud": -56.52
+  },
+  {
+    "nombre": "Flores",
+    "latitud": -33.52,
+    "longitud": -56.90
+  },
+  {
+    "nombre": "Florida",
+    "latitud": -34.10,
+    "longitud": -56.21
+  },
+  {
+    "nombre": "Lavalleja",
+    "latitud": -34.37,
+    "longitud": -55.23
+  },
+  {
+    "nombre": "Maldonado",
+    "latitud": -34.91,
+    "longitud": -54.96
+  },
+  {
+    "nombre": "Montevideo",
+    "latitud": -34.90,
+    "longitud": -56.19
+  },
+  {
+    "nombre": "Paysandú",
+    "latitud": -32.32,
+    "longitud": -58.08
+  },
+  {
+    "nombre": "Río Negro",
+    "latitud": -33.12,
+    "longitud": -58.30
+  },
+  {
+    "nombre": "Rivera",
+    "latitud": -30.90,
+    "longitud": -55.55
+  },
+  {
+    "nombre": "Rocha",
+    "latitud": -34.48,
+    "longitud": -54.34
+  },
+  {
+    "nombre": "Salto",
+    "latitud": -31.39,
+    "longitud": -57.97
+  },
+  {
+    "nombre": "San José",
+    "latitud": -34.34,
+    "longitud": -56.71
+  },
+  {
+    "nombre": "Soriano",
+    "latitud": -33.51,
+    "longitud": -58.04
+  },
+  {
+    "nombre": "Tacuarembó",
+    "latitud": -31.71,
+    "longitud": -55.98
+  },
+  {
+    "nombre": "Treinta y Tres",
+    "latitud": -33.23,
+    "longitud": -54.38
+  }
+]

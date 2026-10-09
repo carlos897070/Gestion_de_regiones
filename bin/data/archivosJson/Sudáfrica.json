@@ -1,0 +1,47 @@
+[
+  {
+    "nombre": "Cabo Oriental",
+    "latitud": -32.85,
+    "longitud": 27.44
+  },
+  {
+    "nombre": "Estado Libre",
+    "latitud": -29.12,
+    "longitud": 26.21
+  },
+  {
+    "nombre": "Gauteng",
+    "latitud": -26.20,
+    "longitud": 28.04
+  },
+  {
+    "nombre": "KwaZulu-Natal",
+    "latitud": -29.60,
+    "longitud": 30.38
+  },
+  {
+    "nombre": "Limpopo",
+    "latitud": -23.91,
+    "longitud": 29.46
+  },
+  {
+    "nombre": "Mpumalanga",
+    "latitud": -25.44,
+    "longitud": 30.97
+  },
+  {
+    "nombre": "Noroeste",
+    "latitud": -25.83,
+    "longitud": 25.61
+  },
+  {
+    "nombre": "Cabo Septentrional",
+    "latitud": -28.74,
+    "longitud": 24.77
+  },
+  {
+    "nombre": "Cabo Occidental",
+    "latitud": -33.92,
+    "longitud": 18.42
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "nombre": "Diana",
+    "latitud": -12.32,
+    "longitud": 49.29
+  },
+  {
+    "nombre": "Sava",
+    "latitud": -14.27,
+    "longitud": 50.17
+  },
+  {
+    "nombre": "Itasy",
+    "latitud": -18.96,
+    "longitud": 46.57
+  },
+  {
+    "nombre": "Analamanga",
+    "latitud": -18.91,
+    "longitud": 47.54
+  },
+  {
+    "nombre": "Vakinankaratra",
+    "latitud": -19.87,
+    "longitud": 47.03
+  },
+  {
+    "nombre": "Bongolava",
+    "latitud": -18.77,
+    "longitud": 46.05
+  },
+  {
+    "nombre": "Sofia",
+    "latitud": -14.88,
+    "longitud": 47.99
+  },
+  {
+    "nombre": "Boeny",
+    "latitud": -15.72,
+    "longitud": 46.32
+  },
+  {
+    "nombre": "Betsiboka",
+    "latitud": -16.95,
+    "longitud": 46.83
+  },
+  {
+    "nombre": "Melaky",
+    "latitud": -18.07,
+    "longitud": 44.02
+  },
+  {
+    "nombre": "Alaotra-Mangoro",
+    "latitud": -17.83,
+    "longitud": 48.42
+  },
+  {
+    "nombre": "Atsinanana",
+    "latitud": -18.15,
+    "longitud": 49.40
+  },
+  {
+    "nombre": "Analanjirofo",
+    "latitud": -17.38,
+    "longitud": 49.41
+  },
+  {
+    "nombre": "Amoron'i Mania",
+    "latitud": -20.56,
+    "longitud": 47.24
+  },
+  {
+    "nombre": "Matsiatra Ambony",
+    "latitud": -21.45,
+    "longitud": 47.09
+  },
+  {
+    "nombre": "Fitovinany",
+    "latitud": -22.15,
+    "longitud": 48.01
+  },
+  {
+    "nombre": "Vatovavy",
+    "latitud": -21.22,
+    "longitud": 48.34
+  },
+  {
+    "nombre": "Atsimo-Atsinanana",
+    "latitud": -22.82,
+    "longitud": 47.83
+  },
+  {
+    "nombre": "Ihorombe",
+    "latitud": -22.40,
+    "longitud": 46.12
+  },
+  {
+    "nombre": "Menabe",
+    "latitud": -20.28,
+    "longitud": 44.28
+  },
+  {
+    "nombre": "Atsimo-Andrefana",
+    "latitud": -23.35,
+    "longitud": 43.67
+  },
+  {
+    "nombre": "Androy",
+    "latitud": -25.18,
+    "longitud": 46.09
+  },
+  {
+    "nombre": "Anosy",
+    "latitud": -25.03,
+    "longitud": 46.99
+  },
+  {
+    "nombre": "Ambatosoa",
+    "latitud": -15.44,
+    "longitud": 49.74
+  }
+]

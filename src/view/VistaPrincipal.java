@@ -7,7 +7,7 @@ import javax.swing.JPanel;
 
 public class VistaPrincipal {
 
-	private static final int ANCHO_FRAME = 1200;
+	private static final int ANCHO_FRAME = 1366;
     private static final int ALTO_FRAME = 700;
     
 	private JFrame frame;
@@ -44,7 +44,7 @@ public class VistaPrincipal {
         
         // Se añade panel mapa
         ventanaPrincipal.add(panelMapa.getPanelMapa());
-        panelMapa.getPanelMapa().setBounds(720, 50, panelMapa.getAnchoPrincipal(), panelMapa.getAltoPrincipal());
+        panelMapa.getPanelMapa().setBounds(720, 0, panelMapa.getAnchoPrincipal(), panelMapa.getAltoPrincipal());
         
         // Se añade panel superior
         ventanaPrincipal.add(panelSuperior.getPrincipal());

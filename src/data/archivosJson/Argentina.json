@@ -1,0 +1,122 @@
+[
+  {
+    "nombre": "Buenos Aires",
+    "latitud": -36.68,
+    "longitud": -60.56
+  },
+  {
+    "nombre": "Catamarca",
+    "latitud": -27.34,
+    "longitud": -66.95
+  },
+  {
+    "nombre": "Chaco",
+    "latitud": -26.39,
+    "longitud": -60.77
+  },
+  {
+    "nombre": "Chubut",
+    "latitud": -43.79,
+    "longitud": -68.53
+  },
+  {
+    "nombre": "Córdoba",
+    "latitud": -32.14,
+    "longitud": -63.8
+  },
+  {
+    "nombre": "Corrientes",
+    "latitud": -28.77,
+    "longitud": -57.8
+  },
+  {
+    "nombre": "Entre Ríos",
+    "latitud": -32.06,
+    "longitud": -59.2
+  },
+  {
+    "nombre": "Formosa",
+    "latitud": -24.89,
+    "longitud": -59.93
+  },
+  {
+    "nombre": "Islas Malvinas",
+    "latitud": -51.7963,
+    "longitud": -59.5236
+  },
+  {
+    "nombre": "Jujuy",
+    "latitud": -22.7,
+    "longitud": -66.0
+  },
+  {
+    "nombre": "La Pampa",
+    "latitud": -36.62,
+    "longitud": -65.45
+  },
+  {
+    "nombre": "La Rioja",
+    "latitud": -29.41,
+    "longitud": -67.18
+  },
+  {
+    "nombre": "Mendoza",
+    "latitud": -34.63,
+    "longitud": -68.58
+  },
+  {
+    "nombre": "Misiones",
+    "latitud": -26.88,
+    "longitud": -54.65
+  },
+  {
+    "nombre": "Neuquén",
+    "latitud": -37.95,
+    "longitud": -69.79
+  },
+  {
+    "nombre": "Río Negro",
+    "latitud": -40.41,
+    "longitud": -67.23
+  },
+  {
+    "nombre": "Salta",
+    "latitud": -25.1,
+    "longitud": -64.81
+  },
+  {
+    "nombre": "San Juan",
+    "latitud": -30.87,
+    "longitud": -68.89
+  },
+  {
+    "nombre": "San Luis",
+    "latitud": -33.76,
+    "longitud": -66.17
+  },
+  {
+    "nombre": "Santa Cruz",
+    "latitud": -48.82,
+    "longitud": -69.96
+  },
+  {
+    "nombre": "Santa Fe",
+    "latitud": -30.71,
+    "longitud": -60.56
+  },
+  {
+    "nombre": "Santiago del Estero",
+    "latitud": -27.78,
+    "longitud": -63.25
+  },
+  {
+    "nombre": "Tierra del Fuego",
+    "latitud": -54.31,
+    "longitud": -67.84
+  },
+  {
+    "nombre": "Tucumán",
+    "latitud": -26.95,
+    "longitud": -65.35
+  }
+]

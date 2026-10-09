@@ -24,12 +24,25 @@ public class PanelMapa {
 	{
 		this.principal = new JPanel();
 		this.mapa = new JMapViewer();
-		principal.setLayout(null);
-		principal.add(mapa);
-		this.anchoPrincipal = 450;
-		this.altoPrincipal = 550;
+		this.anchoPrincipal = 646;
+		this.altoPrincipal = 700;
 		this.marcadores = new HashMap<>();
 		this.aristas = new HashMap<>();
+		configurarPanelMapa();
+	}
+	
+	public void configurarPanelMapa()
+	{
+		principal.setLayout(null);
+		principal.setSize(getAnchoPrincipal(), getAltoPrincipal());
+		
+		configurarMapa();
+		principal.add(getMapa());
+		
+	}
+	
+	public void configurarMapa()
+	{
 		mapa.setBounds(0, 0, getAnchoPrincipal(), getAltoPrincipal());
 	}
 	
@@ -167,6 +180,14 @@ public class PanelMapa {
 	    aristas.clear();
 
 	    getMapa().repaint();
+	}
+
+	public void centrarMapaEnCoordenadas(double latitud, double longitud, int zoom) {
+		
+		limpiarMapa();
+		Coordinate coordenada = new Coordinate(latitud, longitud);
+		getMapa().setDisplayPosition(coordenada, zoom);
+		
 	}
 }
 

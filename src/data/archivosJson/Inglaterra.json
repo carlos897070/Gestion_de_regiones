@@ -1,0 +1,47 @@
+[
+  {
+    "nombre": "North East England",
+    "latitud": 54.98,
+    "longitud": -1.61
+  },
+  {
+    "nombre": "North West England",
+    "latitud": 53.48,
+    "longitud": -2.24
+  },
+  {
+    "nombre": "Yorkshire and the Humber",
+    "latitud": 53.80,
+    "longitud": -1.55
+  },
+  {
+    "nombre": "East Midlands",
+    "latitud": 52.95,
+    "longitud": -1.15
+  },
+  {
+    "nombre": "West Midlands",
+    "latitud": 52.49,
+    "longitud": -1.90
+  },
+  {
+    "nombre": "East of England",
+    "latitud": 52.24,
+    "longitud": 0.71
+  },
+  {
+    "nombre": "London",
+    "latitud": 51.51,
+    "longitud": -0.13
+  },
+  {
+    "nombre": "South East England",
+    "latitud": 51.27,
+    "longitud": 0.52
+  },
+  {
+    "nombre": "South West England",
+    "latitud": 50.72,
+    "longitud": -3.53
+  }
+]

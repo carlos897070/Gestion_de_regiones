@@ -1,0 +1,102 @@
+[
+  {
+    "nombre": "Abruzos",
+    "latitud": 42.35,
+    "longitud": 13.40
+  },
+  {
+    "nombre": "Valle de Aosta",
+    "latitud": 45.74,
+    "longitud": 7.32
+  },
+  {
+    "nombre": "Apulia",
+    "latitud": 41.12,
+    "longitud": 16.87
+  },
+  {
+    "nombre": "Basilicata",
+    "latitud": 40.64,
+    "longitud": 15.80
+  },
+  {
+    "nombre": "Calabria",
+    "latitud": 38.91,
+    "longitud": 16.59
+  },
+  {
+    "nombre": "Campania",
+    "latitud": 40.85,
+    "longitud": 14.27
+  },
+  {
+    "nombre": "Emilia-Romaña",
+    "latitud": 44.49,
+    "longitud": 11.34
+  },
+  {
+    "nombre": "Friuli-Venecia Julia",
+    "latitud": 45.65,
+    "longitud": 13.77
+  },
+  {
+    "nombre": "Lacio",
+    "latitud": 41.90,
+    "longitud": 12.50
+  },
+  {
+    "nombre": "Liguria",
+    "latitud": 44.41,
+    "longitud": 8.93
+  },
+  {
+    "nombre": "Lombardía",
+    "latitud": 45.46,
+    "longitud": 9.19
+  },
+  {
+    "nombre": "Marcas",
+    "latitud": 43.62,
+    "longitud": 13.52
+  },
+  {
+    "nombre": "Molise",
+    "latitud": 41.56,
+    "longitud": 14.66
+  },
+  {
+    "nombre": "Piamonte",
+    "latitud": 45.07,
+    "longitud": 7.69
+  },
+  {
+    "nombre": "Cerdeña",
+    "latitud": 39.22,
+    "longitud": 9.12
+  },
+  {
+    "nombre": "Sicilia",
+    "latitud": 38.12,
+    "longitud": 13.36
+  },
+  {
+    "nombre": "Trentino-Alto Adigio",
+    "latitud": 46.07,
+    "longitud": 11.12
+  },
+  {
+    "nombre": "Toscana",
+    "latitud": 43.77,
+    "longitud": 11.25
+  },
+  {
+    "nombre": "Umbría",
+    "latitud": 43.11,
+    "longitud": 12.39
+  },
+  {
+    "nombre": "Véneto",
+    "latitud": 45.44,
+    "longitud": 12.32
+  }
+]

@@ -10,16 +10,20 @@ import java.util.Set;
 import javax.swing.JOptionPane;
 import org.openstreetmap.gui.jmapviewer.Coordinate;
 import org.openstreetmap.gui.jmapviewer.MapMarkerDot;
+
+import data.Pais;
+import data.Paises;
+import data.Provincia;
+import data.Provincias;
 import model.Arista;
 import model.Grafo;
-import model.Provincia;
-import model.Provincias;
 import view.VistaPrincipal;
 
 public class Presenter {
 
     private Grafo grafo;
     private VistaPrincipal vista;
+    private Paises paises;
     private Provincias provincias;
     private ArrayList<Set<Integer>> regionesObtenidas;
     private Grafo grafoSeleccionado;
@@ -28,6 +32,7 @@ public class Presenter {
     {
         this.grafo = grafo;
         this.vista = vista;
+        this.paises = new Paises();
         this.provincias = new Provincias();
         this.regionesObtenidas = new ArrayList<>();
         configurarEventosDeBotones();
@@ -43,14 +48,7 @@ public class Presenter {
                 
                 if(!seSeleccionoUnPais(pais)) return;
                 
-                if(!provincias.getProvincias().isEmpty())
-                {
-                	ubicarMapa(pais);
-                	return;
-                }
-                	
                 provincias.generarProvincias(pais);
-
                 ubicarMapa(pais);
                 mostrarProvinciasEnScrollPane(pais);
                 construirGrafo();
@@ -172,11 +170,13 @@ public class Presenter {
         return true;
     }
     
-    private void ubicarMapa(String pais)
+    private void ubicarMapa(String nombrePais)
     {
-        if(pais.equals("Argentina"))
-        {
-            vista.getPanelMapa().getMapa().setDisplayPosition(new Coordinate(-41, -65), 4);
+        Pais pais = paises.buscarPais(nombrePais);
+
+        if (pais != null) {
+        	
+        	vista.getPanelMapa().centrarMapaEnCoordenadas(pais.getLatitud(), pais.getLongitud(), pais.getZoom());
         }
     }
 

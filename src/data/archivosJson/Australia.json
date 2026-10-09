@@ -1,0 +1,42 @@
+[
+  {
+    "nombre": "Nueva Gales del Sur",
+    "latitud": -32.16,
+    "longitud": 147.02
+  },
+  {
+    "nombre": "Queensland",
+    "latitud": -22.49,
+    "longitud": 144.43
+  },
+  {
+    "nombre": "Australia Meridional",
+    "latitud": -30.06,
+    "longitud": 135.76
+  },
+  {
+    "nombre": "Tasmania",
+    "latitud": -42.02,
+    "longitud": 146.59
+  },
+  {
+    "nombre": "Victoria",
+    "latitud": -36.85,
+    "longitud": 144.28
+  },
+  {
+    "nombre": "Australia Occidental",
+    "latitud": -25.33,
+    "longitud": 122.30
+  },
+  {
+    "nombre": "Territorio del Norte",
+    "latitud": -19.38,
+    "longitud": 133.36
+  },
+  {
+    "nombre": "Territorio de la Capital Australiana",
+    "latitud": -35.49,
+    "longitud": 149.00
+  }
+]

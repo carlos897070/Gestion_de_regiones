@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 
-import model.Provincia;
+import data.Provincia;
 
 public class PanelCentral {
 	

@@ -1,0 +1,111 @@
+[
+  {
+    "nombre": "Argentina",
+    "latitud": -41.0,
+    "longitud": -65.0,
+    "zoom": 4
+  },
+  
+  {
+    "nombre": "Australia",
+    "latitud": -25.0,
+    "longitud": 134.0,
+    "zoom": 4
+  },
+  
+  {
+    "nombre": "Nueva Zelanda",
+    "latitud": -41.0,
+    "longitud": 166.0,
+    "zoom": 5
+  },
+  
+  {
+    "nombre": "Francia",
+    "latitud": 46.60,
+    "longitud": 2.50,
+    "zoom": 5
+  },
+  
+  {
+    "nombre": "Inglaterra",
+    "latitud": 52.5,
+    "longitud": -1.8,
+    "zoom": 6
+  },
+  
+  {
+    "nombre": "Canadá",
+    "latitud": 57.0,
+    "longitud": -102.0,
+    "zoom": 3
+  },
+  
+  {
+    "nombre": "Noruega",
+    "latitud": 64.5,
+    "longitud": 13.0,
+    "zoom": 4
+  },
+  
+  {
+    "nombre": "Italia",
+    "latitud": 42.5,
+    "longitud": 12.5,
+    "zoom": 5
+  },
+  
+  {
+    "nombre": "Madagascar",
+    "latitud": -19.3,
+    "longitud": 46.8,
+    "zoom": 6
+  },
+  {
+    "nombre": "Sudáfrica",
+    "latitud": -29,
+    "longitud": 24,
+    "zoom": 5
+  },
+  {
+    "nombre": "Marruecos",
+    "latitud": 29.5,
+    "longitud": -8.0,
+    "zoom": 5
+  },
+  
+  {
+    "nombre": "Portugal",
+    "latitud": 39.5,
+    "longitud": -8.0,
+    "zoom": 7
+  },
+  
+  {
+    "nombre": "Honduras",
+    "latitud": 14.8,
+    "longitud": -86.8,
+    "zoom": 7
+  },
+  
+  {
+    "nombre": "Suecia",
+    "latitud": 62.0,
+    "longitud": 16.0,
+    "zoom": 5
+  },
+  
+  {
+    "nombre": "Bolivia",
+    "latitud": -17.0,
+    "longitud": -64.7,
+    "zoom": 6
+  },
+  
+  {
+    "nombre": "Uruguay",
+    "latitud": -32.8,
+    "longitud": -56.0,
+    "zoom": 7
+  }
+]
