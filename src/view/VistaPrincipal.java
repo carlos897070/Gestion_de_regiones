@@ -48,7 +48,7 @@ public class VistaPrincipal {
         
         // Se añade panel superior
         ventanaPrincipal.add(panelSuperior.getPrincipal());
-        panelSuperior.getPrincipal().setBounds(10, 50, panelSuperior.getAnchoPrincipal(), panelSuperior.getAltoPrincipal());
+        panelSuperior.getPrincipal().setBounds(10, 40, panelSuperior.getAnchoPrincipal(), panelSuperior.getAltoPrincipal());
         
         // Se añade panel central
         ventanaPrincipal.add(panelCentral.getPrincipal());
@@ -56,7 +56,7 @@ public class VistaPrincipal {
         
         // Se añade panel inferior
         ventanaPrincipal.add(panelInferior.getPrincipal());
-        panelInferior.getPrincipal().setBounds(10, 430, panelInferior.getAnchoPrincipal(), panelInferior.getAltoPrincipal());
+        panelInferior.getPrincipal().setBounds(10, 440, panelInferior.getAnchoPrincipal(), panelInferior.getAltoPrincipal());
         
 	}
 	
