@@ -42,7 +42,7 @@ public class Paises {
 
         for (Pais pais : paises) {
 
-            if (pais.getNombre().equalsIgnoreCase(nombre)) {
+            if (pais.getNombre().equals(nombre)) {
                 return pais;
             }
         }

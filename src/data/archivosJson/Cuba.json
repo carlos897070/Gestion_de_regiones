@@ -1,0 +1,82 @@
+[
+  {
+    "nombre": "Pinar del Río",
+    "latitud": 22.42,
+    "longitud": -83.70
+  },
+  {
+    "nombre": "Artemisa",
+    "latitud": 22.81,
+    "longitud": -82.76
+  },
+  {
+    "nombre": "La Habana",
+    "latitud": 23.14,
+    "longitud": -82.36
+  },
+  {
+    "nombre": "Mayabeque",
+    "latitud": 22.96,
+    "longitud": -82.15
+  },
+  {
+    "nombre": "Matanzas",
+    "latitud": 23.05,
+    "longitud": -81.58
+  },
+  {
+    "nombre": "Cienfuegos",
+    "latitud": 22.15,
+    "longitud": -80.44
+  },
+  {
+    "nombre": "Villa Clara",
+    "latitud": 22.41,
+    "longitud": -79.97
+  },
+  {
+    "nombre": "Sancti Spíritus",
+    "latitud": 21.93,
+    "longitud": -79.44
+  },
+  {
+    "nombre": "Ciego de Ávila",
+    "latitud": 21.84,
+    "longitud": -78.76
+  },
+  {
+    "nombre": "Camagüey",
+    "latitud": 21.38,
+    "longitud": -77.92
+  },
+  {
+    "nombre": "Las Tunas",
+    "latitud": 20.96,
+    "longitud": -76.95
+  },
+  {
+    "nombre": "Granma",
+    "latitud": 20.38,
+    "longitud": -76.64
+  },
+  {
+    "nombre": "Holguín",
+    "latitud": 20.89,
+    "longitud": -76.26
+  },
+  {
+    "nombre": "Santiago de Cuba",
+    "latitud": 20.02,
+    "longitud": -75.83
+  },
+  {
+    "nombre": "Guantánamo",
+    "latitud": 20.14,
+    "longitud": -75.21
+  },
+  {
+    "nombre": "Isla de la Juventud",
+    "latitud": 21.89,
+    "longitud": -82.80
+  }
+]

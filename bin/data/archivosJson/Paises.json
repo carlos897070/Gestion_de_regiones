@@ -35,13 +35,6 @@
   },
   
   {
-    "nombre": "Canadá",
-    "latitud": 57.0,
-    "longitud": -102.0,
-    "zoom": 3
-  },
-  
-  {
     "nombre": "Noruega",
     "latitud": 64.5,
     "longitud": 13.0,
@@ -52,7 +45,7 @@
     "nombre": "Italia",
     "latitud": 42.5,
     "longitud": 12.5,
-    "zoom": 5
+    "zoom": 6
   },
   
   {
@@ -107,5 +100,26 @@
     "latitud": -32.8,
     "longitud": -56.0,
     "zoom": 7
+  },
+  
+  {
+    "nombre": "Estados Unidos",
+    "latitud": 39.0,
+    "longitud": -96.0,
+    "zoom": 4
+  },
+  
+  {
+    "nombre": "Islandia",
+    "latitud": 64.9,
+    "longitud": -18.6,
+    "zoom": 6
+  },
+  
+  {
+    "nombre": "Cuba",
+    "latitud": 21.8,
+    "longitud": -79.5,
+    "zoom": 6
   }
 ]
