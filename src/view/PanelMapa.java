@@ -26,7 +26,7 @@ public class PanelMapa {
 		this.mapa = new JMapViewer();
 		principal.setLayout(null);
 		principal.add(mapa);
-		this.anchoPrincipal = 400;
+		this.anchoPrincipal = 450;
 		this.altoPrincipal = 550;
 		this.marcadores = new HashMap<>();
 		this.aristas = new HashMap<>();

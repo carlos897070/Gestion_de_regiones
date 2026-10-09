@@ -44,7 +44,7 @@ public class VistaPrincipal {
         
         // Se añade panel mapa
         ventanaPrincipal.add(panelMapa.getPanelMapa());
-        panelMapa.getPanelMapa().setBounds(770, 50, panelMapa.getAnchoPrincipal(), panelMapa.getAltoPrincipal());
+        panelMapa.getPanelMapa().setBounds(720, 50, panelMapa.getAnchoPrincipal(), panelMapa.getAltoPrincipal());
         
         // Se añade panel superior
         ventanaPrincipal.add(panelSuperior.getPrincipal());

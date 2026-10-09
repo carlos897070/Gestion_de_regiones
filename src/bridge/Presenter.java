@@ -42,7 +42,12 @@ public class Presenter {
                 String pais = vista.getPanelSuperior().getPaisSeleccionado();
                 
                 if(!seSeleccionoUnPais(pais)) return;
-                if(!provincias.getProvincias().isEmpty()) return;
+                
+                if(!provincias.getProvincias().isEmpty())
+                {
+                	ubicarMapa(pais);
+                	return;
+                }
                 	
                 provincias.generarProvincias(pais);
 

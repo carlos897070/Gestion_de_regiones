@@ -49,7 +49,6 @@ public class PanelSuperior {
 		selectorDePais.setBackground(colorComboBox);
 		getSelectorDePais().addItem("Seleccione un país");
 		getSelectorDePais().addItem("Argentina");
-		
 	}
 	private void configurarBotonSeleccionar()
 	{

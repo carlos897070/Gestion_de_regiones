@@ -309,5 +309,10 @@ public class PanelCentral {
 	{
 		return this.panelProvincias;
 	}
+	
+	public JScrollPane getScrollPane()
+	{
+		return this.selectorDeProvincias;
+	}
 
 }

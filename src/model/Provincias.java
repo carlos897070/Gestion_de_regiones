@@ -40,7 +40,6 @@ public class Provincias {
 			provincias.add(new Provincia("Santiago del Estero", -27.78, -63.25));
 			provincias.add(new Provincia("Tierra del Fuego", -54.31, -67.84));
 			provincias.add(new Provincia("Tucumán", -26.95, -65.35));
-			
 		}
 	}
 
