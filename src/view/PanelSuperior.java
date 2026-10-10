@@ -32,21 +32,22 @@ public class PanelSuperior {
 	
 	private void crearPanelSuperior()
 	{
-		principal.setSize(anchoPrincipal, altoPrincipal);
-		principal.setBackground(colorPanelPrincipal);
+		getPrincipal().setSize(anchoPrincipal, altoPrincipal);
+		getPrincipal().setBackground(colorPanelPrincipal);
 		
 		configurarComboBoxSelectorDePais();
 		configurarBotonSeleccionar();
 		
-		principal.add(selectorDePais);
-		principal.add(botonSeleccionar);
+		getPrincipal().add(selectorDePais);
+		getPrincipal().add(botonSeleccionar);
 		
 	}
 	
 	private void configurarComboBoxSelectorDePais()
 	{
-		selectorDePais.setBounds(0, 0, anchoPrincipal/2, 30);
-		selectorDePais.setBackground(colorComboBox);
+		getSelectorDePais().setBounds(0, 0, anchoPrincipal/2, 30);
+		getSelectorDePais().setBackground(colorComboBox);
+		
 		getSelectorDePais().addItem("Seleccione un país");
 		getSelectorDePais().addItem("Argentina");
 		getSelectorDePais().addItem("Australia");
@@ -70,9 +71,9 @@ public class PanelSuperior {
 	}
 	private void configurarBotonSeleccionar()
 	{
-		this.botonSeleccionar.setBounds(570, 40, 130, 30);
-		this.botonSeleccionar.setText("Seleccionar");
-		this.botonSeleccionar.setFont(new Font("Segoe Print", Font.BOLD, 16));
+		getBotonSeleccionar().setBounds(570, 40, 130, 30);
+		getBotonSeleccionar().setText("Seleccionar");
+		getBotonSeleccionar().setFont(new Font("Segoe Print", Font.BOLD, 16));
 	}
 
 	public JPanel getPrincipal() {

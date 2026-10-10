@@ -106,8 +106,8 @@ public class PanelCentral {
 	private void configurarSelectorDeProvincias()
 	{
 		configurarPanelProvincias();
-		this.selectorDeProvincias.setViewportView(panelProvincias);
-	    this.selectorDeProvincias.setBounds(0, 0, 235, 200);
+		getScrollPane().setViewportView(panelProvincias);
+		getScrollPane().setBounds(0, 0, 235, 200);
 	}
 	
 	private void configurarLabelInfoSobreAristas()
@@ -129,18 +129,18 @@ public class PanelCentral {
 	
 	private void configurarCampoDeTextoParaPeso()
 	{
-		this.campoDeTextoParaPeso.setBounds(45, 235, 40, 30);
-		this.campoDeTextoParaPeso.setBackground(colorBotones);
-		this.campoDeTextoParaPeso.setFont(new Font("Arial", Font.BOLD, 13));
+		getCampoDeTextoParaPeso().setBounds(45, 235, 40, 30);
+		getCampoDeTextoParaPeso().setBackground(colorBotones);
+		getCampoDeTextoParaPeso().setFont(new Font("Arial", Font.BOLD, 13));
 	}
 
 	public void aplicarProvincias(ArrayList<Provincia> provincias) {
 
-	    this.panelProvincias.removeAll();
+		getPanelProvincias().removeAll();
 	    this.checksProvincias.clear();
 
 	    JLabel titulo = new JLabel("Seleccionar provincias:");
-	    this.panelProvincias.add(titulo);
+	    getPanelProvincias().add(titulo);
 
 	    JCheckBox seleccionarTodas = agregarCheckBoxSeleccionarTodas();
 
@@ -150,7 +150,7 @@ public class PanelCentral {
 
 	        checkProvincia.setOpaque(false);
 	        this.checksProvincias.add(checkProvincia);
-	        this.panelProvincias.add(checkProvincia);
+	        getPanelProvincias().add(checkProvincia);
 
 	        checkProvincia.addActionListener(new ActionListener() {
 	            public void actionPerformed(ActionEvent e) {
@@ -170,8 +170,8 @@ public class PanelCentral {
 	        });
 	    }
 
-	    this.panelProvincias.revalidate();
-	    this.panelProvincias.repaint();
+	    getPanelProvincias().revalidate();
+	    getPanelProvincias().repaint();
 	}
 	
 	private JCheckBox agregarCheckBoxSeleccionarTodas()
@@ -215,41 +215,48 @@ public class PanelCentral {
 		getBotonAgregarVertice().setText("Agregar vertice");
 		getBotonAgregarVertice().setBounds(260, 10, 140, 30);
 		getBotonAgregarVertice().setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonAgregarVertice().setToolTipText("Agregar marcador al mapa de la provincia seleccionada");
 	}
 	
 	public void configurarBotonQuitarVertice()
 	{
-		this.botonQuitarVerticeDeMapa.setText("Eliminar vertice");
-		this.botonQuitarVerticeDeMapa.setBounds(260, 60, 140, 30);
-		this.botonQuitarVerticeDeMapa.setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonQuitarVertice().setText("Eliminar vertice");
+		getBotonQuitarVertice().setBounds(260, 60, 140, 30);
+		getBotonQuitarVertice().setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonQuitarVertice().setToolTipText("Elimina marcador del mapa de la provincia seleccionada");
 	}
 	
 	public void configurarBotonAgregarArista()
 	{
-		this.botonAgregarArista.setText("Agregar arista");
-		this.botonAgregarArista.setBounds(100, 235, 140, 30);
-		this.botonAgregarArista.setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonAgregarArista().setText("Agregar arista");
+		getBotonAgregarArista().setBounds(100, 235, 140, 30);
+		getBotonAgregarArista().setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonAgregarArista().setToolTipText("Agrega una arista/linea entre dos marcadores");
 	}
 	
 	public void configurarBotonEliminarArista()
 	{
-		this.botonEliminarArista.setText("Eliminar arista");
-		this.botonEliminarArista.setBounds(260, 235, 140, 30);
-		this.botonEliminarArista.setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonEliminarArista().setText("Eliminar arista");
+		getBotonEliminarArista().setBounds(260, 235, 140, 30);
+		getBotonEliminarArista().setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonEliminarArista().setToolTipText("Elimina una arista/linea entre dos marcadores");
 	}
 	
 	public void configurarBotonMostrarNombreProvincia()
 	{
-		this.botonMostrarNombreProvincia.setText("Mostrar nombre");
-		this.botonMostrarNombreProvincia.setBounds(260, 110, 140, 30);
-		this.botonMostrarNombreProvincia.setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonMostrarNombreProvincia().setText("Mostrar nombre");
+		getBotonMostrarNombreProvincia().setBounds(260, 110, 140, 30);
+		getBotonMostrarNombreProvincia().setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonMostrarNombreProvincia().setToolTipText("Mostrar en el mapa el nombre de la provincia seleccionada");
+		
 	}
 	
 	public void configurarBotonOcultarNombreProvincia()
 	{
-		this.botonOcultarNombreProvincia.setText("Ocultar nombre");
-		this.botonOcultarNombreProvincia.setBounds(260, 160, 140, 30);
-		this.botonOcultarNombreProvincia.setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonOcultarNombreProvincia().setText("Ocultar nombre");
+		getBotonOcultarNombreProvincia().setBounds(260, 160, 140, 30);
+		getBotonOcultarNombreProvincia().setFont(new Font("Segoe Print", Font.BOLD, 12));
+		getBotonOcultarNombreProvincia().setToolTipText("Ocultar nombre del mapa de la provincia seleccionada");
 	}
 	
 	public JPanel getPrincipal() {
@@ -313,6 +320,11 @@ public class PanelCentral {
 	public JScrollPane getScrollPane()
 	{
 		return this.selectorDeProvincias;
+	}
+	
+	public JTextField getCampoDeTextoParaPeso()
+	{
+		return this.campoDeTextoParaPeso;
 	}
 
 }

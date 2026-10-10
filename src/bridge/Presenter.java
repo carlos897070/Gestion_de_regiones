@@ -5,10 +5,8 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Random;
 import java.util.Set;
 import javax.swing.JOptionPane;
-import org.openstreetmap.gui.jmapviewer.Coordinate;
 import org.openstreetmap.gui.jmapviewer.MapMarkerDot;
 
 import data.Pais;
@@ -52,6 +50,8 @@ public class Presenter {
                 ubicarMapa(pais);
                 mostrarProvinciasEnScrollPane(pais);
                 construirGrafo();
+                actulizarPanelRegiones();
+                vaciarCamposDeTexto();
             }
         });
 
@@ -103,7 +103,7 @@ public class Presenter {
             }
         });
 
-        vista.getPanelInferior().getBotonClacularRegiones().addActionListener(new ActionListener() {
+        vista.getPanelInferior().getBotonCalcularRegiones().addActionListener(new ActionListener() {
 
             public void actionPerformed(ActionEvent e) {
 
@@ -224,27 +224,13 @@ public class Presenter {
     // Muestra el nombre de una provincia seleccionada en el mapa
     private void mostrarNombreProvincia()
     {
-    	if(!seSeleccionoPaisOProvincia()) return;
-    	
-        ArrayList<String> provinciasSeleccionadas = vista.getPanelCentral().obtenerProvinciasSeleccionadas();
-
-        for(String prov : provinciasSeleccionadas)
-        {
-            vista.getPanelMapa().dibujarNombreDeProvinciaEnMapa(prov);
-        }
+        vista.getPanelMapa().dibujarNombreDeProvinciaEnMapa();
     }
 
     // Oculta el nombre una provincia seleccionada en el mapa
     private void ocultarNombreProvincia()
     {
-    	if(!seSeleccionoPaisOProvincia()) return;
-    	
-        ArrayList<String> provinciasSeleccionadas = vista.getPanelCentral().obtenerProvinciasSeleccionadas();
-
-        for(String prov : provinciasSeleccionadas)
-        {
-            vista.getPanelMapa().borrarNombreDeProvinciaEnMapa(prov);
-        }
+        vista.getPanelMapa().borrarNombreDeProvinciaEnMapa();
     }
 
     // Agrega una arista al grafo entre los indices de las provincias recibidas
@@ -394,7 +380,7 @@ public class Presenter {
         {
         	JOptionPane.showMessageDialog(null,
         			"El grafo construido no es conexo",
-        			"Titulo",
+        			"Grafo invalido",
         			JOptionPane.ERROR_MESSAGE
         			);
         	return;
@@ -543,6 +529,17 @@ public class Presenter {
             		provinciaDestino.getNombre()
             );
         }
+    }
+    
+    private void actulizarPanelRegiones()
+    {
+    	vista.getPanelInferior().limpiarPanelRegiones();
+    }
+    
+    private void vaciarCamposDeTexto()
+    {
+    	vista.getPanelCentral().getCampoDeTextoParaPeso().setText("");
+    	vista.getPanelInferior().getCampoDeTextoCantidad().setText("");
     }
 
     public Grafo getGrafo()

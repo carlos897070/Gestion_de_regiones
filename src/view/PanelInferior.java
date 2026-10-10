@@ -60,7 +60,7 @@ public class PanelInferior {
 		getPrincipal().add(getCampoDeTextoCantidad());
 		
 		configurarBotonCalcularRegiones();
-		getPrincipal().add(getBotonClacularRegiones());
+		getPrincipal().add(getBotonCalcularRegiones());
 		
 		configurarScrollPaneRegiones();
 		getPrincipal().add(getRegiones());
@@ -98,10 +98,9 @@ public class PanelInferior {
 	
 	private void configurarBotonCalcularRegiones()
 	{
-		getBotonClacularRegiones().setText("Calcular regiones");
-		getBotonClacularRegiones().setBounds(120, 70, 150, 30);
-		getBotonClacularRegiones().setFont(new Font("Segoe Print", Font.BOLD, 12));
-		//getBotonClacularRegiones().setBackground(colorBotones);
+		getBotonCalcularRegiones().setText("Calcular regiones");
+		getBotonCalcularRegiones().setBounds(120, 70, 150, 30);
+		getBotonCalcularRegiones().setFont(new Font("Segoe Print", Font.BOLD, 12));
 	}
 	
 	private void configurarBotonMostrarEnMapa()
@@ -109,7 +108,6 @@ public class PanelInferior {
 		getBotonMostrarEnMapa().setText("Mostrar regiones");
 		getBotonMostrarEnMapa().setBounds(40, 120, 150, 30);
 		getBotonMostrarEnMapa().setFont(new Font("Segoe Print", Font.BOLD, 12));
-		//getBotonMostrarEnMapa().setBackground(colorBotones);
 	}
 	
 	private void configurarBotonGrafoOriginal()
@@ -117,7 +115,6 @@ public class PanelInferior {
 		getBotonGrafoOriginal().setText("Grafo original");
 		getBotonGrafoOriginal().setBounds(200, 120, 150, 30);
 		getBotonGrafoOriginal().setFont(new Font("Segoe Print", Font.BOLD, 12));
-		//getBotonGrafoOriginal().setBackground(colorBotones);
 	}
 	
 	private void configurarPanelRegiones()
@@ -151,15 +148,24 @@ public class PanelInferior {
 			JLabel nombreRegion = new JLabel("Region " + valorRegion + ":");
 			getPanelRegiones().add(nombreRegion);
 			
-			for(int provincias = 0; provincias < listaDeListasDeProvincias.get(listaDeProvincias).size(); provincias++)
+			for(int provincia = 0; provincia < listaDeListasDeProvincias.get(listaDeProvincias).size(); provincia++)
 			{
 				
-				JLabel nombreProvincia = new JLabel("      . " + listaDeListasDeProvincias.get(listaDeProvincias).get(provincias));
+				JLabel nombreProvincia = new JLabel("      . " + listaDeListasDeProvincias.get(listaDeProvincias).get(provincia));
 				getPanelRegiones().add(nombreProvincia);
 			}
 		}
 		
 		// Le avisamos a Swing que cambió el contenido
+	    getPanelRegiones().revalidate();
+	    getPanelRegiones().repaint();
+	}
+	
+	public void limpiarPanelRegiones()
+	{
+		getPanelRegiones().removeAll();
+		JLabel titulo = new JLabel("Regiones obtenidas:");
+	    getPanelRegiones().add(titulo);
 	    getPanelRegiones().revalidate();
 	    getPanelRegiones().repaint();
 	}
@@ -205,7 +211,7 @@ public class PanelInferior {
 		return this.campoDeTextoParaCantidad;
 	}
 	
-	public JButton getBotonClacularRegiones()
+	public JButton getBotonCalcularRegiones()
 	{
 		return this.botonCalcularRegiones;
 	}

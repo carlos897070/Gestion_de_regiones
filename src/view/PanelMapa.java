@@ -110,27 +110,22 @@ public class PanelMapa {
 		marcadores.remove(provincia);
 	}
 	
-	public void dibujarNombreDeProvinciaEnMapa(String provincia)
+	public void dibujarNombreDeProvinciaEnMapa()
 	{
-		MapMarkerDot marcador = marcadores.get(provincia);
-		
-		if(marcador != null)
+		for(String nombre : marcadores.keySet())
 		{
-			marcador.setName(provincia);
-			getMapa().repaint();
+			marcadores.get(nombre).setName(nombre);
 		}
-		
+		getMapa().repaint();
 	}
 	
-	public void borrarNombreDeProvinciaEnMapa(String provincia)
+	public void borrarNombreDeProvinciaEnMapa()
 	{
-		MapMarkerDot marcador = marcadores.get(provincia);
-		
-		if(marcador != null)
+		for(String nombre : marcadores.keySet())
 		{
-			marcador.setName("");
-			getMapa().repaint();
+			marcadores.get(nombre).setName("");
 		}
+		getMapa().repaint();
 	}
 
 	public void dibujarLineaEntreDosProvincias(String provincia1, String provincia2) 
