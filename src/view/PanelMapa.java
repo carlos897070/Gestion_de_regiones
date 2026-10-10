@@ -33,11 +33,11 @@ public class PanelMapa {
 	
 	public void configurarPanelMapa()
 	{
-		principal.setLayout(null);
-		principal.setSize(getAnchoPrincipal(), getAltoPrincipal());
+		getPanelMapa().setLayout(null);
+		getPanelMapa().setSize(getAnchoPrincipal(), getAltoPrincipal());
 		
 		configurarMapa();
-		principal.add(getMapa());
+		getPanelMapa().add(getMapa());
 		
 	}
 	
@@ -183,6 +183,17 @@ public class PanelMapa {
 		Coordinate coordenada = new Coordinate(latitud, longitud);
 		getMapa().setDisplayPosition(coordenada, zoom);
 		
+	}
+	
+	public boolean existeAristaDibujadaEnMapa(String provincia1, String provincia2)
+	{
+		String clave = generarClaveParaMapAristas(provincia1, provincia2);
+		return aristas.containsKey(clave);
+	}
+	
+	public boolean existeMarcadorEnMapa(String provincia)
+	{
+		return marcadores.containsKey(provincia);
 	}
 }
 

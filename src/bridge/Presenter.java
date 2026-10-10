@@ -48,10 +48,11 @@ public class Presenter {
                 
                 provincias.generarProvincias(pais);
                 ubicarMapa(pais);
-                mostrarProvinciasEnScrollPane(pais);
+                mostrarProvinciasEnScrollPane();
                 construirGrafo();
                 actulizarPanelRegiones();
                 vaciarCamposDeTexto();
+                vista.getPanelCentral().limpiarAristas();
             }
         });
 
@@ -208,18 +209,39 @@ public class Presenter {
         }
     }
 
-    // Elimina el marcador del mapa de las provincias que esten seleccionadas
-    private void eliminarMarcadorDeMapa()
-    {
-    	if(!seSeleccionoPaisOProvincia()) return;
-    	
-        ArrayList<String> provinciasSeleccionadas = vista.getPanelCentral().obtenerProvinciasSeleccionadas();
-
-        for(String prov : provinciasSeleccionadas)
-        {
-        	vista.getPanelMapa().borrarMarcadorDeProvincia(prov);;
-        }
-    }
+     // Elimina el marcador del mapa de las provincias que esten seleccionadas y no esten conectadas a alguna arista
+	 private void eliminarMarcadorDeMapa()
+	 {
+	     if (!seSeleccionoPaisOProvincia()) return;
+	
+	     ArrayList<String> provinciasSeleccionadas =
+	         vista.getPanelCentral().obtenerProvinciasSeleccionadas();
+	
+	     ArrayList<Arista> aristasActuales = getGrafo().obtenerAristas();
+	
+	     for (String provinciaSeleccionada : provinciasSeleccionadas)
+	     {
+	         boolean estaConectada = false;
+	
+	         for (Arista arista : aristasActuales)
+	         {
+	             String nombreProvinciaOrigen = provincias.getProvincias().get(arista.getOrigen()).getNombre();
+	
+	             String nombreProvinciaDestino = provincias.getProvincias().get(arista.getDestino()).getNombre();
+	
+	             if (provinciaSeleccionada.equals(nombreProvinciaOrigen) || provinciaSeleccionada.equals(nombreProvinciaDestino))
+	             {
+	                 estaConectada = true;
+	                 break;
+	             }
+	         }
+	
+	         if (!estaConectada)
+	         {
+	             vista.getPanelMapa().borrarMarcadorDeProvincia(provinciaSeleccionada);
+	         }
+	     }
+	 }
     
     // Muestra el nombre de una provincia seleccionada en el mapa
     private void mostrarNombreProvincia()
@@ -287,46 +309,75 @@ public class Presenter {
 
         String peso = vista.getPanelCentral().getPesoSeleccionado();
 
+        // Garantiza que solo se puede seguir si hay dos provincias seleccionadas
         if(provinciasSeleccionadas.size() != 2 || peso.isEmpty())
         {
             return;
-        }         
+        }
+        
+        // Garantiza que solo se puede seguir si las provincias estan marcadas en el mapa
+        if(!vista.getPanelMapa().existeMarcadorEnMapa(provinciasSeleccionadas.get(0))
+        		|| !vista.getPanelMapa().existeMarcadorEnMapa(provinciasSeleccionadas.get(1)))
+        {
+        	return;
+        }
+        
+        // Solo se dibuja si previamente no esta dibujada en el mapa
+        if(!vista.getPanelMapa().existeAristaDibujadaEnMapa(provinciasSeleccionadas.get(0), provinciasSeleccionadas.get(1)))
+        {
+        	vista.getPanelCentral().aplicarAristasEnScrollPane(
+		    		provinciasSeleccionadas.get(0), 
+		    		provinciasSeleccionadas.get(1), 
+		    		Integer.parseInt(peso));
+        	
+        	vista.getPanelMapa().dibujarLineaEntreDosProvincias(
+           		 provinciasSeleccionadas.get(0),
+           		 provinciasSeleccionadas.get(1)
+                    );
 
-        vista.getPanelMapa().dibujarLineaEntreDosProvincias(
-        		 provinciasSeleccionadas.get(0),
-        		 provinciasSeleccionadas.get(1)
-                 );
-
-        agregarAristaEnGrafo(
-            provinciasSeleccionadas.get(0),
-            provinciasSeleccionadas.get(1),
-            Integer.parseInt(peso)
-            );
+           agregarAristaEnGrafo(
+               provinciasSeleccionadas.get(0),
+               provinciasSeleccionadas.get(1),
+               Integer.parseInt(peso)
+               );
+        }
     }
 
-    // Borra la arista que concecta las dos provincias seleccionadas
+    // Borra la arista que conecta las dos provincias seleccionadas
     private void borrarAristaDeMapa()
     {
-    	if(!seSeleccionoPaisOProvincia()) return;
-    	
-        ArrayList<String> provinciasSeleccionadas = vista.getPanelCentral().obtenerProvinciasSeleccionadas();
+        if (!seSeleccionoPaisOProvincia()) return;
 
-        if(provinciasSeleccionadas.size() != 2)
+        ArrayList<String> provinciasSeleccionadas =
+                vista.getPanelCentral().obtenerProvinciasSeleccionadas();
+
+        if (provinciasSeleccionadas.size() != 2)
         {
             return;
         }
 
-        vista.getPanelMapa().borrarLineaEntreDosProvincias(
-        		provinciasSeleccionadas.get(0),
-        		provinciasSeleccionadas.get(1)
-        		);
-        
-        eliminarAristaDeGrafo(provinciasSeleccionadas.get(0),provinciasSeleccionadas.get(1));
+        String provincia1 = provinciasSeleccionadas.get(0);
+        String provincia2 = provinciasSeleccionadas.get(1);
+
+        if(vista.getPanelMapa().existeAristaDibujadaEnMapa(provincia1, provincia2))
+        {
+            // Borramos la arista del grafo.
+            eliminarAristaDeGrafo(provincia1, provincia2);
+
+            // Borramos la línea del mapa.
+            vista.getPanelMapa().borrarLineaEntreDosProvincias(
+                    provincia1, provincia2);
+
+            // Borramos la etiqueta del JScrollPane.
+            vista.getPanelCentral().eliminarNombreDeAristaDeScrollPaneAristas(
+                    provincia1, provincia2, 0);
+        }
     }
 
 
+
     // Muestra las provincias del pais seleccionado
-    private void mostrarProvinciasEnScrollPane(String pais)
+    private void mostrarProvinciasEnScrollPane()
     {
         ArrayList<Provincia> provinciasTotales = provincias.getProvincias();
 

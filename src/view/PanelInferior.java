@@ -130,7 +130,7 @@ public class PanelInferior {
 	{
 		configurarPanelRegiones();
 		getRegiones().setViewportView(getPanelRegiones());
-		getRegiones().setBounds(390, 0, 310, 170);
+		getRegiones().setBounds(420, 0, 300, 170);
 	}
 	
 	public void aplicarRegionesObtenidas(ArrayList<ArrayList<String>> listaDeListasDeProvincias)

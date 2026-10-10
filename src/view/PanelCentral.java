@@ -5,6 +5,9 @@ import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -17,13 +20,14 @@ import data.Provincia;
 
 public class PanelCentral {
 	
-	private JPanel principal, panelProvincias;
-	private JScrollPane selectorDeProvincias;
+	private JPanel principal, panelProvincias, panelAristas;
+	private JScrollPane selectorDeProvincias, visorDeAristas;
 	private JButton botonAgregarVerticeAMapa, botonQuitarVerticeDeMapa, 
 		botonAgregarArista, botonEliminarArista, botonMostrarNombreProvincia, botonOcultarNombreProvincia;
 	private JLabel infoSobreAristas, labelPeso;
 	private JTextField campoDeTextoParaPeso;
 	private ArrayList<JCheckBox> checksProvincias;
+	private Map<String, JLabel> aristas;
 	private int anchoPrincipal, altoPrincipal;
 	private Color colorPanelPrincipal, colorBotones;
 	
@@ -31,11 +35,13 @@ public class PanelCentral {
 	public PanelCentral()
 	{
 		this.setPrincipal(new JPanel());
-		
 		this.panelProvincias = new JPanel();
+		this.panelAristas = new JPanel();
 		
 		this.selectorDeProvincias = new JScrollPane();
+		this.visorDeAristas = new JScrollPane();
 		this.checksProvincias = new ArrayList<JCheckBox>();
+		this.aristas = new HashMap<>();
 		
 		this.botonAgregarVerticeAMapa = new BotonRedondeado();
 		this.botonQuitarVerticeDeMapa = new BotonRedondeado();
@@ -65,6 +71,9 @@ public class PanelCentral {
 		
 		configurarSelectorDeProvincias();
 		getPrincipal().add(selectorDeProvincias);
+		
+		configurarVisorAristas();
+		getPrincipal().add(getScrollPaneAristas());
 		
 		configurarLabelInfoSobreAristas();
 		getPrincipal().add(infoSobreAristas);
@@ -106,8 +115,24 @@ public class PanelCentral {
 	private void configurarSelectorDeProvincias()
 	{
 		configurarPanelProvincias();
-		getScrollPane().setViewportView(panelProvincias);
-		getScrollPane().setBounds(0, 0, 235, 200);
+		getScrollPaneProvincias().setViewportView(panelProvincias);
+		getScrollPaneProvincias().setBounds(0, 0, 235, 200);
+	}
+	
+	private void configurarPanelAristas()
+	{
+		getPanelAristas().setLayout(new BoxLayout(getPanelAristas(), BoxLayout.Y_AXIS));
+		getPanelAristas().setBackground(colorBotones);
+		
+		JLabel titulo = new JLabel("Aristas formadas: ");
+		getPanelAristas().add(titulo);
+	}
+	
+	private void configurarVisorAristas()
+	{
+		configurarPanelAristas();
+		getScrollPaneAristas().setViewportView(getPanelAristas());
+		getScrollPaneAristas().setBounds(425, 0, 275, 200);
 	}
 	
 	private void configurarLabelInfoSobreAristas()
@@ -317,14 +342,82 @@ public class PanelCentral {
 		return this.panelProvincias;
 	}
 	
-	public JScrollPane getScrollPane()
+	public JPanel getPanelAristas()
+	{
+		return this.panelAristas;
+	}
+	
+	public JScrollPane getScrollPaneProvincias()
 	{
 		return this.selectorDeProvincias;
+	}
+	
+	public JScrollPane getScrollPaneAristas()
+	{
+		return this.visorDeAristas;
 	}
 	
 	public JTextField getCampoDeTextoParaPeso()
 	{
 		return this.campoDeTextoParaPeso;
 	}
+	
+	public Map<String, JLabel> getMapAristas()
+	{
+	    return this.aristas;
+	}
+	
+	private String generarClaveArista(String origen, String destino)
+	{
+	    if(origen.compareTo(destino) < 0)
+	    {
+	        return origen + "-" + destino;
+	    }
 
+	    return destino + "-" + origen;
+	}
+
+	public void aplicarAristasEnScrollPane(String origen, String destino, int peso)
+	{
+	    String clave = generarClaveArista(origen, destino);
+
+	    JLabel arista = new JLabel(
+	    	    "<html>" 
+	    	    		+ "."+origen + " - " + destino + "<br>" +
+	    	    		".Peso/Relacion: " + peso + "<br>" + "<br>" +
+	    	    "</html>"
+	    	);
+
+	    getPanelAristas().add(arista);
+	    aristas.put(clave, arista);
+
+	    getPanelAristas().revalidate();
+	    getPanelAristas().repaint();
+	}
+
+	public void eliminarNombreDeAristaDeScrollPaneAristas(String origen, String destino, int peso)
+	{
+	    String clave = generarClaveArista(origen, destino);
+
+	    JLabel arista = aristas.get(clave);
+	    
+	    if(arista != null)
+	    {
+	        getPanelAristas().remove(arista);
+	        getPanelAristas().revalidate();
+	        getPanelAristas().repaint();
+	    }
+	    
+	    aristas.remove(clave);
+	}
+	
+	public void limpiarAristas()
+	{
+	    aristas.clear();
+	    getPanelAristas().removeAll();
+	    getPanelAristas().revalidate();
+	    getPanelAristas().repaint();
+	    JLabel titulo = new JLabel("Aristas formadas:");
+		getPanelAristas().add(titulo);
+	}
 }
