@@ -1,39 +1,75 @@
 package model;
 
 import static org.junit.Assert.*;
+
+import java.util.ArrayList;
+import java.util.Set;
 import org.junit.Test;
 
 public class BFSTest {
 
-    @Test
-    public void testGrafoConexoConBFS() {
-        // Creamos un grafo de 4 vertices totalmente conectado en cadena (0-1-2-3)
+	@Test
+    public void testEsConexoConGrafoConectado() {
         Grafo grafo = new Grafo(4);
         grafo.agregarArista(0, 1, 1);
         grafo.agregarArista(1, 2, 1);
         grafo.agregarArista(2, 3, 1);
 
-        // Verificamos que al dividir o analizar componentes conexas con BFS, el grafo es conexo (1 sola componente)
-        // (Suponiendo que el metodo en Grafo utiliza BFS internamente para componentes conexas)
-        assertEquals(1, grafo.dividirEnComponentesConexas(1).size());
+        assertTrue(BFS.esConexo(grafo));
     }
 
     @Test
-    public void testGrafoNoConexoConBFS() {
-        // Creamos un grafo de 4 vertices donde el 3 esta aislado
+    public void testEsConexoConGrafoDesconectado() {
         Grafo grafo = new Grafo(4);
         grafo.agregarArista(0, 1, 1);
-        // El vertice 2 y 3 no tienen conexion con 0 y 1
 
-        // Verificamos que la cantidad de componentes conexas detectadas por BFS sea mayor a 1
-        assertTrue(grafo.dividirEnComponentesConexas(2).size() > 1);
+        assertFalse(BFS.esConexo(grafo));
     }
 
     @Test
-    public void testGrafoVacioBFS() {
+    public void testAlcanzables() {
+        Grafo grafo = new Grafo(4);
+        grafo.agregarArista(0, 1, 1);
+        grafo.agregarArista(1, 2, 1);
+
+        Set<Integer> alcanzables = BFS.alcanzables(grafo, 0);
+
+        assertEquals(3, alcanzables.size());
+        assertTrue(alcanzables.contains(0));
+        assertTrue(alcanzables.contains(1));
+        assertTrue(alcanzables.contains(2));
+        assertFalse(alcanzables.contains(3));
+    }
+
+    @Test
+    public void testObtenerComponentesConexas() {
+        Grafo grafo = new Grafo(4);
+        grafo.agregarArista(0, 1, 1);
+        grafo.agregarArista(2, 3, 1);
+
+        ArrayList<Set<Integer>> componentes =
+                BFS.obtenerComponentesConexas(grafo);
+
+        assertEquals(2, componentes.size());
+        assertTrue(componentes.contains(Set.of(0, 1)));
+        assertTrue(componentes.contains(Set.of(2, 3)));
+    }
+
+    @Test
+    public void testObtenerComponentesConexasGrafoVacio() {
         Grafo grafo = new Grafo(0);
-        
-        // Un grafo sin vertices no deberia romper y manejar cero componentes
-        assertEquals(0, grafo.vertices());
+
+        assertTrue(BFS.obtenerComponentesConexas(grafo).isEmpty());
+        assertTrue(BFS.esConexo(grafo));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testEsConexoConGrafoNulo() {
+        BFS.esConexo(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testObtenerComponentesConexasConGrafoNulo() {
+        BFS.obtenerComponentesConexas(null);
     }
 }
