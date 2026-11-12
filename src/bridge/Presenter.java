@@ -8,12 +8,12 @@ import java.util.Map;
 import java.util.Set;
 import javax.swing.JOptionPane;
 import org.openstreetmap.gui.jmapviewer.MapMarkerDot;
-
 import data.Pais;
 import data.Paises;
 import data.Provincia;
 import data.Provincias;
 import model.Arista;
+import model.FachadaRegiones;
 import model.Grafo;
 import view.VistaPrincipal;
 
@@ -25,6 +25,7 @@ public class Presenter {
     private Provincias provincias;
     private ArrayList<Set<Integer>> regionesObtenidas;
     private Grafo grafoSeleccionado;
+    private FachadaRegiones fachada;
 
     public Presenter(Grafo grafo, VistaPrincipal vista)
     {
@@ -33,7 +34,12 @@ public class Presenter {
         this.paises = new Paises();
         this.provincias = new Provincias();
         this.regionesObtenidas = new ArrayList<>();
-        configurarEventosDeBotones();
+        this.fachada = new FachadaRegiones();
+    }
+    
+    public void iniciarApp()
+    {
+    	configurarEventosDeBotones();
     }
 
     private void configurarEventosDeBotones()
@@ -184,8 +190,9 @@ public class Presenter {
     // Construir grafo inicial del tamaño de la cantidad de provincias del pais
     private void construirGrafo()
     {
-        ArrayList<Provincia> prov = provincias.getProvincias();
-        this.grafo = new Grafo(prov.size());
+        ArrayList<Provincia> listaProvincias = provincias.getProvincias();
+        this.grafo = new Grafo(listaProvincias.size());
+        fachada.configurar(grafo, listaProvincias);
     }
     
     // Agrega un marcador al mapa de las provincias que esten seleccionadas
@@ -255,48 +262,12 @@ public class Presenter {
         vista.getPanelMapa().borrarNombreDeProvinciaEnMapa();
     }
 
-    // Agrega una arista al grafo entre los indices de las provincias recibidas
-    private void agregarAristaEnGrafo(String provincia1, String provincia2, int peso)
-    {
-    	if(!seSeleccionoPaisOProvincia()) return;
-    	
-        ArrayList<Integer> indicesDeProvinciasSeleccionadas = new ArrayList<>();
-
-        for(Provincia prov : provincias.getProvincias())
-        {
-            if(prov.getNombre().equals(provincia1)
-                    || prov.getNombre().equals(provincia2))
-            {
-                int indice = provincias.getProvincias().indexOf(prov);
-
-                indicesDeProvinciasSeleccionadas.add(indice);
-            }
-        }
-
-        grafo.agregarArista(indicesDeProvinciasSeleccionadas.get(0), 
-        		indicesDeProvinciasSeleccionadas.get(1), peso);
+    private void agregarAristaEnGrafo(String provincia1, String provincia2, int peso) {
+        fachada.agregarArista(provincia1, provincia2, peso);
     }
 
-    // Elimina una arista del grafo que se encuentra entre los indices de las provincias recibidas
-    private void eliminarAristaDeGrafo(String provincia1, String provincia2)
-    {
-    	if(!seSeleccionoPaisOProvincia()) return;
-    	
-        ArrayList<Integer> indicesDeProvinciasSeleccionadas = new ArrayList<>();
-
-        for(Provincia prov : provincias.getProvincias())
-        {
-            if(prov.getNombre().equals(provincia1)
-                    || prov.getNombre().equals(provincia2))
-            {
-                int indice = provincias.getProvincias().indexOf(prov);
-
-                indicesDeProvinciasSeleccionadas.add(indice);
-            }
-        }
-
-        grafo.eliminarArista(indicesDeProvinciasSeleccionadas.get(0),
-            indicesDeProvinciasSeleccionadas.get(1));
+    private void eliminarAristaDeGrafo(String provincia1, String provincia2) {
+        fachada.eliminarArista(provincia1, provincia2);
     }
 
 
@@ -309,37 +280,45 @@ public class Presenter {
 
         String peso = vista.getPanelCentral().getPesoSeleccionado();
 
-        // Garantiza que solo se puede seguir si hay dos provincias seleccionadas
-        if(provinciasSeleccionadas.size() != 2 || peso.isEmpty())
+        try {
+		    // Garantiza que solo se puede seguir si hay dos provincias seleccionadas
+		    if(provinciasSeleccionadas.size() != 2 || peso.isEmpty())
+		    {
+		        return;
+		    }
+		    
+		    // Garantiza que solo se puede seguir si las provincias estan marcadas en el mapa
+		    if(!vista.getPanelMapa().existeMarcadorEnMapa(provinciasSeleccionadas.get(0))
+		    		|| !vista.getPanelMapa().existeMarcadorEnMapa(provinciasSeleccionadas.get(1)))
+		    {
+		    	return;
+		    }
+		    
+		    // Solo se dibuja si previamente no esta dibujada en el mapa
+		    if(!vista.getPanelMapa().existeAristaDibujadaEnMapa(provinciasSeleccionadas.get(0), provinciasSeleccionadas.get(1)))
+		    {
+		    	vista.getPanelCentral().aplicarAristasEnScrollPane(
+			    		provinciasSeleccionadas.get(0), 
+			    		provinciasSeleccionadas.get(1), 
+			    		Integer.parseInt(peso));
+		    	
+		    	vista.getPanelMapa().dibujarLineaEntreDosProvincias(
+		       		 provinciasSeleccionadas.get(0),
+		       		 provinciasSeleccionadas.get(1)
+		                );
+		
+		       agregarAristaEnGrafo(
+		           provinciasSeleccionadas.get(0),
+		           provinciasSeleccionadas.get(1),
+		           Integer.parseInt(peso)
+		           );
+		    }
+        }catch(NumberFormatException e)
         {
-            return;
-        }
-        
-        // Garantiza que solo se puede seguir si las provincias estan marcadas en el mapa
-        if(!vista.getPanelMapa().existeMarcadorEnMapa(provinciasSeleccionadas.get(0))
-        		|| !vista.getPanelMapa().existeMarcadorEnMapa(provinciasSeleccionadas.get(1)))
-        {
-        	return;
-        }
-        
-        // Solo se dibuja si previamente no esta dibujada en el mapa
-        if(!vista.getPanelMapa().existeAristaDibujadaEnMapa(provinciasSeleccionadas.get(0), provinciasSeleccionadas.get(1)))
-        {
-        	vista.getPanelCentral().aplicarAristasEnScrollPane(
-		    		provinciasSeleccionadas.get(0), 
-		    		provinciasSeleccionadas.get(1), 
-		    		Integer.parseInt(peso));
-        	
-        	vista.getPanelMapa().dibujarLineaEntreDosProvincias(
-           		 provinciasSeleccionadas.get(0),
-           		 provinciasSeleccionadas.get(1)
-                    );
-
-           agregarAristaEnGrafo(
-               provinciasSeleccionadas.get(0),
-               provinciasSeleccionadas.get(1),
-               Integer.parseInt(peso)
-               );
+        	JOptionPane.showMessageDialog(null,
+        			"El peso debe ser un numero",
+        			"Error de input",
+        			JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -591,6 +570,46 @@ public class Presenter {
     {
     	vista.getPanelCentral().getCampoDeTextoParaPeso().setText("");
     	vista.getPanelInferior().getCampoDeTextoCantidad().setText("");
+    }
+    
+    public void aplicarGrafoRandom()
+    {
+    	Grafo grafo = generarGrafoRandom();
+    	
+    	ArrayList<Provincia> provinciasTotales = provincias.getProvincias();
+    	
+    	for(int k = 0; k < provinciasTotales.size(); k++)
+        {
+    		if(grafo.gradoVertice(k) > 0)
+    		{
+    			vista.getPanelMapa().agregarMarcadorEnCoordenada(
+                        provincias.getProvincias().get(k).getNombre(),
+                        provincias.getProvincias().get(k).getLatitud(),
+                        provincias.getProvincias().get(k).getLongitud());
+    		}
+        }
+    	
+    	ArrayList<Arista> aristas = grafo.obtenerAristas();
+    	
+    	for(Arista arista : aristas)
+    	{
+    		vista.getPanelCentral().aplicarAristasEnScrollPane(
+		    		provincias.getProvincias().get(arista.getOrigen()).getNombre(), 
+		    		provincias.getProvincias().get(arista.getDestino()).getNombre(), 
+		    		arista.getPeso());
+	    	
+	    	vista.getPanelMapa().dibujarLineaEntreDosProvincias(
+	    			provincias.getProvincias().get(arista.getOrigen()).getNombre(),
+	    			provincias.getProvincias().get(arista.getDestino()).getNombre()
+	                );
+    	}
+    }
+    
+    public Grafo generarGrafoRandom()
+    {
+    	this.grafo = this.grafo.aleatorio();
+    	
+    	return this.grafo;
     }
 
     public Grafo getGrafo()

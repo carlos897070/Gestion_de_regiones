@@ -20,10 +20,10 @@ public class Main
 				
 				try 
 				{
-					Grafo grafo = new Grafo(1);
+					Grafo grafo = new Grafo();
 					VistaPrincipal vista = new VistaPrincipal();
-					vista.getPanelSuperior().getSelectorDePais().getSelectedItem();
 					Presenter presenter = new Presenter(grafo, vista);
+					presenter.iniciarApp();
 					vista.getFrame().setVisible(true);
 					
 				} 

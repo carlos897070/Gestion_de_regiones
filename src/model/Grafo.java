@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 
 public class Grafo {
@@ -13,6 +14,8 @@ public class Grafo {
     private ArrayList<Integer> verticesDeSet;
     private Grafo arbolDeRegiones;
 
+    public Grafo() {};
+    
     public Grafo(int vertices)
     {
         this.vertices = vertices;
@@ -260,6 +263,20 @@ public class Grafo {
 
         return aristasOriginales;
     }
+    
+    public Grafo aleatorio()
+	{
+		Grafo grafo = new Grafo(vertices);
+		Random random = new Random();
+		
+		while(!BFS.esConexo(grafo))
+		{
+			for(int i = 0; i < vertices; i++)
+				for(int j = i+1; j < vertices; j++) if(random.nextDouble() < 0.001 && !grafo.existeArista(i, j))
+					grafo.agregarArista(i, j, random.nextInt(50));
+		}
+		return grafo;
+	}
     
     public Grafo obtenerArbolDeRegiones()
     {

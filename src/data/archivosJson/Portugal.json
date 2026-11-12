@@ -88,15 +88,5 @@
     "nombre": "Viseu",
     "latitud": 40.66,
     "longitud": -7.91
-  },
-  {
-    "nombre": "Azores",
-    "latitud": 37.74,
-    "longitud": -25.67
-  },
-  {
-    "nombre": "Madeira",
-    "latitud": 32.65,
-    "longitud": -16.91
   }
 ]
