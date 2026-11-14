@@ -5,8 +5,41 @@ import org.junit.Test;
 
 public class AGMTest {
 
+	
+	@Test
+    public void calcularAgmDeGrafoNull() 
+    {
+        Grafo grafo = new Grafo();
+        
+        Grafo arbol = AGM.prim(grafo, 0);
+        
+        assertNull(arbol);
+    }
+	
+	@Test
+    public void calcularAgmDeGrafoConUnVertice() 
+    {
+        Grafo grafo = new Grafo(1);
+        
+        Grafo arbol = AGM.prim(grafo, 0);
+        
+        assertEquals(1, arbol.vertices());
+    }
+	
+	@Test
+    public void calcularAgmDeGrafoConDosVertice() 
+    {
+        Grafo grafo = new Grafo(2);
+        grafo.agregarArista(0, 1, 12);
+        
+        Grafo arbol = AGM.prim(grafo, 0);
+        
+        assertEquals(1, arbol.obtenerAristas().size());
+    }
+	
     @Test
-    public void testPrimGrafoConexo() {
+    public void calcularAgmGrafoConexo() 
+    {
         // Creamos un grafo conexo de 4 vertices
         Grafo grafo = new Grafo(4);
         grafo.agregarArista(0, 1, 1);
@@ -29,24 +62,14 @@ public class AGMTest {
         assertFalse(arbol.existeArista(0, 3));
     }
 
-    @Test
-    public void testPrimGrafoNoConexoLanzaExcepcion() {
-        // Creamos un grafo de 4 vertices pero desconectado (por ejemplo, el vertice 3 queda aislado)
+    @Test(expected = IllegalArgumentException.class)
+    public void calcularAgmDeGrafoNoConexoTest()
+    {
         Grafo grafo = new Grafo(4);
         grafo.agregarArista(0, 1, 1);
         grafo.agregarArista(1, 2, 2);
 
-        assertThrows(
-            IllegalArgumentException.class,() -> AGM.prim(grafo, 0)
-        );
+       AGM.prim(grafo, 0);
     }
 
-    @Test
-    public void testPrimGrafoVacioRetornaNulo() {
-        Grafo grafo = new Grafo(0);
-        
-        Grafo arbol = AGM.prim(grafo, 0);
-        
-        assertNull(arbol);
-    }
 }

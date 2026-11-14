@@ -132,6 +132,13 @@ public class Grafo {
 
         return aristas;
     }
+    
+    public Arista obtenerArista(int i, int j)
+    {
+    	if(!existeArista(i,j)) return null;
+    	
+    	return new Arista(i, j, matrizAdyacenciaDelGrafo[i][j]);
+    }
 
     // Guarda en un Set los vecinos del vertice consultado
     public Set<Integer> vecinos(int vertice)
