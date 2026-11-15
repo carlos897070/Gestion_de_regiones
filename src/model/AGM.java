@@ -13,7 +13,6 @@ public class AGM {
 		// Este ciclo solo cuenta las V-1 aristas que necesita el AGM
 		for (int paso = 1; paso < grafo.vertices(); paso++) 
 		{
-			
 			Arista aristaDeMenorPeso = null;
 			
 			for (int v = 0; v < grafo.vertices(); v++) 

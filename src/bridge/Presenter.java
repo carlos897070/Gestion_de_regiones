@@ -1,7 +1,5 @@
 package bridge;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Map;
@@ -44,10 +42,8 @@ public class Presenter {
 
     private void configurarEventosDeBotones()
     {
-        vista.getPanelSuperior().getBotonSeleccionar().addActionListener(new ActionListener() {
-
-            public void actionPerformed(ActionEvent e) {
-
+        vista.getPanelSuperior().getBotonSeleccionar().addActionListener( _ -> 
+        {
                 String pais = vista.getPanelSuperior().getPaisSeleccionado();
                 
                 if(!seSeleccionoUnPais(pais)) return;
@@ -59,83 +55,27 @@ public class Presenter {
                 actulizarPanelRegiones();
                 vaciarCamposDeTexto();
                 vista.getPanelCentral().limpiarAristas();
-            }
         });
 
-        vista.getPanelCentral().getBotonAgregarVertice().addActionListener(new ActionListener() {
+        vista.getPanelCentral().getBotonAgregarVertice().addActionListener( _ -> agregarMarcadorEnMapa());
 
-            public void actionPerformed(ActionEvent e) {
+        vista.getPanelCentral().getBotonQuitarVertice().addActionListener( _ -> eliminarMarcadorDeMapa());
 
-                agregarMarcadorEnMapa();
-            }
-        });
+        vista.getPanelCentral().getBotonAgregarArista().addActionListener( _ -> dibujarAristaEnMapa());
 
-        vista.getPanelCentral().getBotonQuitarVertice().addActionListener(new ActionListener() {
+        vista.getPanelCentral().getBotonEliminarArista().addActionListener( _ -> borrarAristaDeMapa());
 
-            public void actionPerformed(ActionEvent e) {
+        vista.getPanelCentral().getBotonMostrarNombreProvincia().addActionListener( _ -> mostrarNombreProvincia());
 
-                eliminarMarcadorDeMapa();
-            }
-        });
+        vista.getPanelCentral().getBotonOcultarNombreProvincia().addActionListener( _ -> ocultarNombreProvincia());
 
-        vista.getPanelCentral().getBotonAgregarArista().addActionListener(new ActionListener() {
+        vista.getPanelInferior().getBotonCalcularRegiones().addActionListener( _ -> calcularRegiones());
 
-            public void actionPerformed(ActionEvent e) {
-
-                dibujarAristaEnMapa();
-            }
-        });
-
-        vista.getPanelCentral().getBotonEliminarArista().addActionListener(new ActionListener() {
-
-            public void actionPerformed(ActionEvent e) {
-
-                borrarAristaDeMapa();
-            }
-        });
-
-        vista.getPanelCentral().getBotonMostrarNombreProvincia().addActionListener(new ActionListener() {
-
-            public void actionPerformed(ActionEvent e) {
-
-                mostrarNombreProvincia();
-            }
-        });
-
-        vista.getPanelCentral().getBotonOcultarNombreProvincia().addActionListener(new ActionListener() {
-
-            public void actionPerformed(ActionEvent e) {
-
-                ocultarNombreProvincia();
-            }
-        });
-
-        vista.getPanelInferior().getBotonCalcularRegiones().addActionListener(new ActionListener() {
-
-            public void actionPerformed(ActionEvent e) {
-
-                calcularRegiones();
-            }
-        });
+        vista.getPanelInferior().getBotonMostrarEnMapa().addActionListener( _ -> dibujarRegionesEnMapa());
         
-        vista.getPanelInferior().getBotonMostrarEnMapa().addActionListener(new ActionListener() {
-
-            public void actionPerformed(ActionEvent e) {
-
-                dibujarRegionesEnMapa();
-            }
-        });
-        
-        vista.getPanelInferior().getBotonGrafoOriginal().addActionListener(new ActionListener() {
-
-            public void actionPerformed(ActionEvent e) {
-
-            	mostrarGrafoOriginal();
-            }
-        });
+        vista.getPanelInferior().getBotonGrafoOriginal().addActionListener( _ -> mostrarGrafoOriginal());
+    
     }
-    
-    
     // Comprueba que se haya ingresado un pais
     public boolean seSeleccionoUnPais(String s)
     {
