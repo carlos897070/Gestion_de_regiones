@@ -143,17 +143,9 @@ public class Presenter {
         ArrayList<Provincia> provinciasTotales = provincias.getProvincias();
         ArrayList<String> provinciasSeleccionadas = vista.getPanelCentral().obtenerProvinciasSeleccionadas();
         
-        for(Provincia provincia : provinciasTotales)
-        {
-            if(provinciasSeleccionadas.contains(provincia.getNombre()))
-            {
-                vista.getPanelMapa().agregarMarcadorEnCoordenada(
-                         provincia.getNombre(),
-                         provincia.getLatitud(),
-                         provincia.getLongitud()
-                     );
-            }
-        }
+        provinciasTotales.stream().filter(provincia -> provinciasSeleccionadas.contains(provincia.getNombre())).forEach(
+        		provincia -> vista.getPanelMapa().agregarMarcadorEnCoordenada(
+        				provincia.getNombre(),provincia.getLatitud(),provincia.getLongitud()));
     }
 
      // Elimina el marcador del mapa de las provincias que esten seleccionadas y no esten conectadas a alguna arista
