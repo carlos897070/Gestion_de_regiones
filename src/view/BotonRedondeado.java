@@ -8,6 +8,7 @@ import java.awt.RenderingHints;
 import javax.swing.JButton;
 import javax.swing.border.EmptyBorder;
 
+@SuppressWarnings("serial")
 public class BotonRedondeado extends JButton {
 
     private Color colorNormal = new Color(105, 55, 30);
@@ -15,7 +16,6 @@ public class BotonRedondeado extends JButton {
     private Color colorPresionado = new Color(85, 40, 20);
 
     public BotonRedondeado() {
-        //super(texto);
 
         setForeground(Color.WHITE);
         setBackground(colorNormal);
@@ -28,7 +28,6 @@ public class BotonRedondeado extends JButton {
 
         setOpaque(false);
 
-        // Efecto al pasar el mouse
         addMouseListener(new java.awt.event.MouseAdapter() {
 
             @Override

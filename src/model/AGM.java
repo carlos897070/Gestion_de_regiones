@@ -10,7 +10,6 @@ public class AGM {
 		boolean[] incorporados = new boolean[grafo.vertices()];
 		incorporados[inicio] = true;
 		
-		// Este ciclo solo cuenta las V-1 aristas que necesita el AGM
 		for (int paso = 1; paso < grafo.vertices(); paso++) 
 		{
 			Arista aristaDeMenorPeso = null;
@@ -23,7 +22,7 @@ public class AGM {
 					{
 						if (!incorporados[vecino]) {
 							
-							Arista aristaActual = grafo.obtenerArista(v, vecino);
+							Arista aristaActual = grafo.generarArista(v, vecino);
 							
 							if (aristaDeMenorPeso == null || aristaActual.getPeso() < aristaDeMenorPeso.getPeso()) {
 								aristaDeMenorPeso = aristaActual;

@@ -2,6 +2,8 @@ package view;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.util.ArrayList;
+
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
@@ -44,31 +46,19 @@ public class PanelSuperior {
 	}
 	
 	private void configurarComboBoxSelectorDePais()
-	{
-		getSelectorDePais().setBounds(0, 0, anchoPrincipal/2, 30);
-		getSelectorDePais().setBackground(colorComboBox);
-		
-		getSelectorDePais().addItem("Seleccione un país");
-		getSelectorDePais().addItem("Argentina");
-		getSelectorDePais().addItem("Australia");
-		getSelectorDePais().addItem("Bolivia");
-		getSelectorDePais().addItem("Cuba");
-		getSelectorDePais().addItem("Estados Unidos");
-		getSelectorDePais().addItem("Francia");
-		getSelectorDePais().addItem("Honduras");
-		getSelectorDePais().addItem("Inglaterra");
-		getSelectorDePais().addItem("Islandia");
-		getSelectorDePais().addItem("Italia");
-		getSelectorDePais().addItem("Madagascar");
-		getSelectorDePais().addItem("Marruecos");
-		getSelectorDePais().addItem("Noruega");
-		getSelectorDePais().addItem("Nueva Zelanda");
-		getSelectorDePais().addItem("Portugal");
-		getSelectorDePais().addItem("Sudáfrica");
-		getSelectorDePais().addItem("Suecia");
-		getSelectorDePais().addItem("Uruguay");
-		
-	}
+    {
+        getSelectorDePais().setBounds(0, 0, anchoPrincipal / 2, 30);
+        getSelectorDePais().setBackground(colorComboBox);
+    }
+
+    public void cargarPaises(ArrayList<String> nombresPaises)
+    {
+        getSelectorDePais().removeAllItems();
+        getSelectorDePais().addItem("Seleccione un país");
+
+        nombresPaises.stream().forEach(nombrePais -> getSelectorDePais().addItem(nombrePais));
+    }
+    
 	private void configurarBotonSeleccionar()
 	{
 		getBotonSeleccionar().setBounds(570, 40, 130, 30);

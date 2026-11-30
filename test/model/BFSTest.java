@@ -1,7 +1,6 @@
 package model;
 
 import static org.junit.Assert.*;
-
 import java.util.ArrayList;
 import java.util.Set;
 import org.junit.Test;
@@ -9,7 +8,8 @@ import org.junit.Test;
 public class BFSTest {
 
 	@Test
-    public void testEsConexoConGrafoConectado() {
+    public void testEsConexoConGrafoConectado() 
+	{
         Grafo grafo = new Grafo(4);
         grafo.agregarArista(0, 1, 1);
         grafo.agregarArista(1, 2, 1);
@@ -19,7 +19,8 @@ public class BFSTest {
     }
 
     @Test
-    public void testEsConexoConGrafoDesconectado() {
+    public void testEsConexoConGrafoDesconectado() 
+    {
         Grafo grafo = new Grafo(4);
         grafo.agregarArista(0, 1, 1);
 
@@ -27,7 +28,8 @@ public class BFSTest {
     }
 
     @Test
-    public void testAlcanzables() {
+    public void testAlcanzables() 
+    {
         Grafo grafo = new Grafo(4);
         grafo.agregarArista(0, 1, 1);
         grafo.agregarArista(1, 2, 1);
@@ -42,7 +44,8 @@ public class BFSTest {
     }
 
     @Test
-    public void testObtenerComponentesConexas() {
+    public void testObtenerComponentesConexas() 
+    {
         Grafo grafo = new Grafo(4);
         grafo.agregarArista(0, 1, 1);
         grafo.agregarArista(2, 3, 1);
@@ -56,7 +59,8 @@ public class BFSTest {
     }
 
     @Test
-    public void testObtenerComponentesConexasGrafoVacio() {
+    public void testObtenerComponentesConexasGrafoVacio() 
+    {
         Grafo grafo = new Grafo(0);
 
         assertTrue(BFS.obtenerComponentesConexas(grafo).isEmpty());
@@ -64,12 +68,14 @@ public class BFSTest {
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testEsConexoConGrafoNulo() {
+    public void testEsConexoConGrafoNulo() 
+    {
         BFS.esConexo(null);
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testObtenerComponentesConexasConGrafoNulo() {
+    public void testObtenerComponentesConexasConGrafoNulo() 
+    {
         BFS.obtenerComponentesConexas(null);
     }
 }

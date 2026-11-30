@@ -71,5 +71,21 @@ public class AGMTest {
 
        AGM.prim(grafo, 0);
     }
+    
+    @Test
+    public void calcularAgmDeGrafoQueYaEsArbol() 
+    {
+        Grafo grafo = new Grafo(4);
+        grafo.agregarArista(0, 1, 5);
+        grafo.agregarArista(1, 2, 10);
+        grafo.agregarArista(2, 3, 3);
+
+        Grafo arbol = AGM.prim(grafo, 0);
+
+        assertEquals(3, arbol.obtenerAristas().size());
+        assertTrue(arbol.existeArista(0, 1));
+        assertTrue(arbol.existeArista(1, 2));
+        assertTrue(arbol.existeArista(2, 3));
+    }
 
 }

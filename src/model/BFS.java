@@ -102,17 +102,4 @@ public class BFS {
 
         return componentes;
     }
-    
-    public static void main(String[] pruebas)
-    {
-    	Grafo g = new Grafo(8);
-    	g.agregarArista(0, 1, 5);
-    	g.agregarArista(0, 2, 4);
-    	g.agregarArista(3, 6, 5);
-    	g.agregarArista(5, 7, 4);
-    	System.out.println(BFS.obtenerComponentesConexas(g));
-    	System.out.println(BFS.esConexo(g));
-    	
-    	
-    }
 }

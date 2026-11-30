@@ -1,7 +1,7 @@
 package view;
 
 import java.awt.Color;
-
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -32,6 +32,8 @@ public class VistaPrincipal {
 
 	private void initialize() {
 		
+		getFrame().setVisible(true);
+		
 		// Ventana principal
 		frame.setTitle("Diseño de regiones");
 		frame.setBounds(0, 0, ANCHO_FRAME, ALTO_FRAME);
@@ -57,6 +59,9 @@ public class VistaPrincipal {
         // Se añade panel inferior
         ventanaPrincipal.add(panelInferior.getPrincipal());
         panelInferior.getPrincipal().setBounds(10, 440, panelInferior.getAnchoPrincipal(), panelInferior.getAltoPrincipal());
+        
+        ImageIcon icono = new ImageIcon("src/view/icon.png");
+        frame.setIconImage(icono.getImage());
         
 	}
 	

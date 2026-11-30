@@ -8,12 +8,13 @@ import java.util.ArrayList;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-public class Paises {
+public class LectorPaises {
 
-    private ArrayList<Pais> paises;
+    private ArrayList<Pais> _paises;
 
-    public Paises() {
-        this.paises = new ArrayList<Pais>();
+    public LectorPaises() 
+    {
+        this._paises = new ArrayList<Pais>();
         this.leerJson();
     }
 
@@ -30,7 +31,7 @@ public class Paises {
             ArrayList<Pais> lista = gson.fromJson(reader, tipoLista);
 
             if (lista != null) {
-                this.paises = lista;
+                this._paises = lista;
             }
 
         } catch (IOException e) {
@@ -38,15 +39,20 @@ public class Paises {
         }
     }
 
-    public Pais buscarPais(String nombre) {
-
-        for (Pais pais : paises) {
-
-            if (pais.getNombre().equals(nombre)) {
-                return pais;
-            }
-        }
-
-        return null;
+    public Pais buscarPais(String nombre) 
+    {
+        return _paises.stream()
+                .filter(pais -> pais.getNombre().equals(nombre))
+                .findFirst()
+                .orElse(null);
+    }
+    
+    public ArrayList<String> obtenerNombresPaises() 
+    {
+        ArrayList<String> nombres = new ArrayList<>();
+        
+        _paises.stream().forEach(pais -> nombres.add(pais.getNombre()));
+        
+        return nombres;
     }
 }

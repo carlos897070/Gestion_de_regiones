@@ -95,7 +95,7 @@ public class PanelMapa {
 			Coordinate coordenada = new Coordinate(latitud, longitud);
 			MapMarkerDot marcador = new MapMarkerDot(coordenada);
 			marcador.setBackColor(Color.BLUE);
-			marcador.setColor(Color.BLUE);
+			marcador.setColor(Color.BLACK);
 			
 			getMapa().addMapMarker(marcador);
 			marcadores.put(nombreProvincia, marcador);
